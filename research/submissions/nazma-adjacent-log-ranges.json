@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Compose adjacent numeric eth_getLogs ranges in EthLib",
+  "claim": "For one chain view whose canonical blocks are ordered by number, a fixed address and topic filter, and retained bounds lo ≤ cut < hi, a query of [lo, hi] equals the sequential queries of [lo, cut] and [cut + 1, hi] followed by concatenation. The equality preserves block and log order and propagates the first error. It justifies splitting a retained range into two requests against the same view.",
+  "novelty": "This establishes an exact equality of one query with a composition of two queries. Existing range-selection characterizations concern individual queries. The canonical-prefix theorem concerns agreement between different views. The proof links ordered block partitioning to the receipt-log traversal, including the order in which it returns errors.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4191",
+      "relationship": "JspIIV's proof establishes stability across chain views with a shared canonical prefix or identical block-hash lookups."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1921",
+      "relationship": "stephanbananine122-code's submission classifies individual log queries, including range validation and receipt lookup errors."
+    }
+  ],
+  "research_direction": "IV-H On-Chain Blueprints rule characterization for the EthLib execution JSON-RPC log query.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The N01 proof derives the composition law from EthLib's pinned range-selection theorem and a list partition proof. A focused search reviewed 26 PR results in EthLib and On-Chain Blueprints and found no equivalent theorem. The search covers the indexed PR results and cannot establish global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nazma-adjacent-log-ranges.json",
+    "reproduce": "Run pnp check research/submissions/nazma-adjacent-log-ranges.json --lean with the track-pinned Policy v7 verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4031a9a45aB4759e6A4Ce80A754c77A658bDd532",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "Nazma Akter (GitHub nazma87786), with Codex assistance developing and verifying the ordered partition and adjacent RPC query composition proof. The proof uses EthLib's upstream range-selection rule."
+  },
+  "limitations": "The ranges use explicit block numbers and lie within the retained canonical range. Both queries use the same ordered chain view and the same address and topic filters. The theorem does not cover changes to the view between calls."
+}
